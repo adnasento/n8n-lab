@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-11-29T10:45:09.975Z",
+    "updatedAt": "2026-11-29T12:20:28.736Z",
     "createdAt": "2026-11-29T10:39:48.012Z",
     "id": "Va0yYcluYB9M8qo4",
     "name": "My workflow",
@@ -26,7 +26,7 @@
               {
                 "id": "e049cb91-22dd-4a72-9ea3-e1d67c670a63",
                 "name": "message",
-                "value": "ของยังไม่ได้รับเลย",
+                "value": "มีสีดำไหม",
                 "type": "string"
               }
             ]
@@ -60,9 +60,18 @@
                   "type": "string",
                   "operation": "contains"
                 }
+              },
+              {
+                "id": "f090f2d1-739b-4310-b3fd-c786581c0aaa",
+                "leftValue": "={{ $json.message }}",
+                "rightValue": "ขาด",
+                "operator": {
+                  "type": "string",
+                  "operation": "contains"
+                }
               }
             ],
-            "combinator": "and"
+            "combinator": "or"
           },
           "options": {}
         },
@@ -172,9 +181,9 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "7ea3d27d-819b-48bd-b8d3-9142a35a59d6",
+    "versionId": "eff287b4-156a-4f69-9e50-b50e9abf91d0",
     "activeVersionId": null,
-    "versionCounter": 32,
+    "versionCounter": 40,
     "triggerCount": 0,
     "sourceWorkflowId": null,
     "tags": [],

@@ -1,0 +1,132 @@
+[
+  {
+    "updatedAt": "2026-12-27T16:07:28.066Z",
+    "createdAt": "2026-12-27T16:05:49.524Z",
+    "id": "TZgQi8g9dUiFtpGG",
+    "name": "02-daily-news",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "id": "81dcf47b-0285-4eac-b655-c9f6137d7214",
+        "name": "Daily 8AM",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          -224,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=5",
+          "options": {}
+        },
+        "id": "d4c59fec-d826-4a8b-b480-90f490c1be66",
+        "name": "Get News",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          0,
+          0
+        ],
+        "retryOnFail": true
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a1f3c2d4-4444-4a2b-9c3d-000000000004",
+                "name": "message",
+                "value": "={{ $json.results.map(a => '- ' + a.title).join('\\n') }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "15643231-442b-44dc-84f9-82d8263bb2c3",
+        "name": "Combine Titles",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          224,
+          0
+        ]
+      }
+    ],
+    "connections": {
+      "Daily 8AM": {
+        "main": [
+          [
+            {
+              "node": "Get News",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get News": {
+        "main": [
+          [
+            {
+              "node": "Combine Titles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "36bab084-779f-4b26-b253-356c9a8eeba1",
+    "activeVersionId": null,
+    "versionCounter": 1,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-27T16:05:49.544Z",
+        "createdAt": "2026-12-27T16:05:49.544Z",
+        "role": "workflow:owner",
+        "workflowId": "TZgQi8g9dUiFtpGG",
+        "projectId": "BIpFXqMmBAerGl0K",
+        "project": {
+          "updatedAt": "2026-11-29T10:38:50.714Z",
+          "createdAt": "2026-11-25T06:21:38.176Z",
+          "id": "BIpFXqMmBAerGl0K",
+          "name": "Adna Sento <adna@tni.ac.th>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "cccb4251-88d5-4019-8892-cba222aab32a"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]

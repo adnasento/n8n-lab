@@ -1,8 +1,8 @@
 [
   {
-    "updatedAt": "2026-12-27T16:07:28.066Z",
-    "createdAt": "2026-12-27T16:05:49.524Z",
-    "id": "TZgQi8g9dUiFtpGG",
+    "updatedAt": "2026-12-28T03:26:49.872Z",
+    "createdAt": "2026-12-28T03:26:47.276Z",
+    "id": "VyxhOeP87aOv0ubA",
     "name": "02-daily-news",
     "description": null,
     "active": false,
@@ -18,8 +18,8 @@
             ]
           }
         },
-        "id": "81dcf47b-0285-4eac-b655-c9f6137d7214",
-        "name": "Daily 8AM",
+        "id": "d0007d7b-fbac-4adf-8532-c53d4fb2a8b0",
+        "name": "Daily 8AM Trigger",
         "type": "n8n-nodes-base.scheduleTrigger",
         "typeVersion": 1.2,
         "position": [
@@ -32,34 +32,33 @@
           "url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=5",
           "options": {}
         },
-        "id": "d4c59fec-d826-4a8b-b480-90f490c1be66",
-        "name": "Get News",
+        "id": "9bb19528-76f4-4997-a8f6-e4aec0ecc17a",
+        "name": "Fetch Space News",
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.2,
         "position": [
           0,
           0
-        ],
-        "retryOnFail": true
+        ]
       },
       {
         "parameters": {
           "assignments": {
             "assignments": [
               {
-                "id": "a1f3c2d4-4444-4a2b-9c3d-000000000004",
+                "id": "c3d5e4f6-3d4c-4e5f-9a6b-7c8d9e0f1a23",
                 "name": "message",
-                "value": "={{ $json.results.map(a => '- ' + a.title).join('\\n') }}",
+                "value": "={{ $json.results.map(article => article.title).join('\\n') }}",
                 "type": "string"
               }
             ]
           },
           "options": {}
         },
-        "id": "15643231-442b-44dc-84f9-82d8263bb2c3",
-        "name": "Combine Titles",
+        "id": "95144cb0-3301-4783-ac43-b0df9884be7e",
+        "name": "Build News Message",
         "type": "n8n-nodes-base.set",
-        "typeVersion": 3.4,
+        "typeVersion": 3.5,
         "position": [
           224,
           0
@@ -67,22 +66,22 @@
       }
     ],
     "connections": {
-      "Daily 8AM": {
+      "Daily 8AM Trigger": {
         "main": [
           [
             {
-              "node": "Get News",
+              "node": "Fetch Space News",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Get News": {
+      "Fetch Space News": {
         "main": [
           [
             {
-              "node": "Combine Titles",
+              "node": "Build News Message",
               "type": "main",
               "index": 0
             }
@@ -98,7 +97,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "36bab084-779f-4b26-b253-356c9a8eeba1",
+    "versionId": "83d896bc-9578-4b08-978a-acf748348588",
     "activeVersionId": null,
     "versionCounter": 1,
     "triggerCount": 0,
@@ -106,10 +105,10 @@
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-12-27T16:05:49.544Z",
-        "createdAt": "2026-12-27T16:05:49.544Z",
+        "updatedAt": "2026-12-28T03:26:47.284Z",
+        "createdAt": "2026-12-28T03:26:47.284Z",
         "role": "workflow:owner",
-        "workflowId": "TZgQi8g9dUiFtpGG",
+        "workflowId": "VyxhOeP87aOv0ubA",
         "projectId": "BIpFXqMmBAerGl0K",
         "project": {
           "updatedAt": "2026-11-29T10:38:50.714Z",
